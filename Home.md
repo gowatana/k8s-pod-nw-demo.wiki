@@ -1,6 +1,6 @@
 Welcome to the k8s-pod-nw-demo wiki!
 
-# テンプレート VM の準備。
+# 1. テンプレート VM の準備。
 
 ## 想定 OS
 
@@ -17,11 +17,11 @@ Welcome to the k8s-pod-nw-demo wiki!
 # init 0
 ```
 
-## VM のクローン
+# 2. VM のクローン
 
 https://github.com/gowatana/deploy-k8s-demo-vms
 
-# 実行環境 Ansible / git の準備。
+# 3. 実行環境 Ansible / git の準備。
 
 ```
 ## Oracle Linux 7
@@ -31,7 +31,7 @@ https://github.com/gowatana/deploy-k8s-demo-vms
 # yum install -y ansible git
 ```
 
-# k8s のセットアップ。
+# 4. k8s のセットアップ。
 
 Ansible を実行するサーバに、Playbook などをダウンロード。
 
@@ -56,7 +56,7 @@ $ ansible-playbook -C step-1_os-base.yml
 $ ansible-playbook step-1_os-base.yml
 ```
 
-## Pod Network: flannel パターン
+## 4-a. Pod Network: flannel パターン
 
 OS Firewall 設定。
 
@@ -76,7 +76,7 @@ k8s クラスタの作成。
 $ ansible-playbook --tags flannel step-4_kubeadm.yml
 ```
 
-## Pod Network: Calico パターン
+## 4-b. Pod Network: Calico パターン
 
 OS Firewall 設定。
 
@@ -96,7 +96,7 @@ k8s クラスタの作成。
 $ ansible-playbook --tags calico step-4_kubeadm.yml
 ```
 
-## Pod Network: Canal パターン
+## 4-c. Pod Network: Canal パターン
 
 OS Firewall 設定。
 
@@ -117,7 +117,7 @@ k8s クラスタの作成。
 $ ansible-playbook --tags canal step-4_kubeadm.yml
 ```
 
-## Pod Network: Antrea (VXLAN) パターン
+## 4-d. Pod Network: Antrea (VXLAN) パターン
 
 OS Firewall 設定。
 
@@ -137,7 +137,7 @@ k8s クラスタの作成。
 $ ansible-playbook --tags antrea_vxlan step-4_kubeadm.yml
 ```
 
-## Pod Network: Antrea (Geneve) パターン
+## 4-e. Pod Network: Antrea (Geneve) パターン
 
 OS Firewall 設定。
 
@@ -157,7 +157,7 @@ k8s クラスタの作成。
 $ ansible-playbook --tags antrea_geneve step-4_kubeadm.yml
 ```
 
-# 確認。
+# 5. 確認。
 
 Master Node に root ユーザで SSH ログインする。
 
@@ -247,7 +247,7 @@ deployment.extensions "yelb-appserver" deleted
 namespace "demo-01" deleted
 ```
 
-# 参考
+# 6. 参考
 
 Installing a Pod network add-on
 https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#pod-network
