@@ -249,7 +249,7 @@ namespace "demo-01" deleted
 
 # 6. 参考
 
-Installing a Pod network add-on
+Installing a Pod network add-on  
 https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#pod-network
 
 EOF
