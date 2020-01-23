@@ -192,7 +192,7 @@ namespace/demo-01 created
 デモ アプリの起動。
 
 ```
-[root@k8s-m-05-01 ~]# kubectl -n demo-01 apply -f 03_demo/yelb.yaml
+[root@k8s-m-05-01 ~]# kubectl -n demo-01 apply -f 03_demo/yelb.yml
 service/redis-server created
 service/yelb-db created
 service/yelb-appserver created
