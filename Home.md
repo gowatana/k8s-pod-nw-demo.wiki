@@ -23,11 +23,15 @@ https://github.com/gowatana/deploy-k8s-demo-vms
 
 # 3. 実行環境 Ansible / git の準備。
 
-```
-## Oracle Linux 7
-# yum install -y --enablerepo=ol7_addons ansible git
+Oracle Linux 7
 
-## CentOS 7
+```
+# yum install -y --enablerepo=ol7_addons ansible git
+```
+
+CentOS 7
+
+```
 # yum install -y ansible git
 ```
 
