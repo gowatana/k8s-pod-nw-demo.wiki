@@ -55,106 +55,56 @@ OS 設定と、docker / kubeadm　などのインストール。
 $ ansible-playbook -C step-1_os-base.yml
 $ ansible-playbook step-1_os-base.yml
 ```
+## 4-a. Pod Network Add-on の指定。
 
-## 4-a. Pod Network: flannel パターン
-
-OS Firewall 設定。
-
-```
-$ ansible-playbook --tags flannel step-2_firewall.yml
-```
-
-Kubernetes Master Node / Worker Node にファイルを配置。
+Flannel パターン
 
 ```
-$ ansible-playbook --tags flannel step-3_copy-configs.yml
+$ POD_NW_ADDON=flannel 
 ```
 
-k8s クラスタの作成。
+Calicoパターン
 
 ```
-$ ansible-playbook --tags flannel step-4_kubeadm.yml
+$ POD_NW_ADDON=calico
 ```
 
-## 4-b. Pod Network: Calico パターン
-
-OS Firewall 設定。
+Canal パターン
 
 ```
-$ ansible-playbook --tags calico step-2_firewall.yml
+$ POD_NW_ADDON=canal
 ```
 
-Kubernetes Master Node / Worker Node にファイルを配置。
+Antrea (VXLAN) パターン
 
 ```
-$ ansible-playbook --tags calico step-3_copy-configs.yml
+$ POD_NW_ADDON=antrea_vxlan
 ```
 
-k8s クラスタの作成。
+Antrea (Geneve) パターン
 
 ```
-$ ansible-playbook --tags calico step-4_kubeadm.yml
+$ POD_NW_ADDON=antrea_geneve
 ```
 
-## 4-c. Pod Network: Canal パターン
+## 4-b. k8s クラスタの作成
 
-OS Firewall 設定。
-
-```
-$ ansible-playbook --tags canal step-2_firewall.yml
-```
-
-
-Kubernetes Master Node / Worker Node にファイルを配置。
+OS Firewall の設定。
 
 ```
-$ ansible-playbook --tags canal step-3_copy-configs.yml
-```
-
-k8s クラスタの作成。
-
-```
-$ ansible-playbook --tags canal step-4_kubeadm.yml
-```
-
-## 4-d. Pod Network: Antrea (VXLAN) パターン
-
-OS Firewall 設定。
-
-```
-$ ansible-playbook --tags antrea_vxlan step-2_firewall.yml
+$ ansible-playbook --tags $POD_NW_ADDON step-2_firewall.yml
 ```
 
 Kubernetes Master Node / Worker Node にファイルを配置。
 
 ```
-$ ansible-playbook --tags antrea_vxlan step-3_copy-configs.yml
+$ ansible-playbook --tags $POD_NW_ADDON step-3_copy-configs.yml
 ```
 
 k8s クラスタの作成。
 
 ```
-$ ansible-playbook --tags antrea_vxlan step-4_kubeadm.yml
-```
-
-## 4-e. Pod Network: Antrea (Geneve) パターン
-
-OS Firewall 設定。
-
-```
-$ ansible-playbook --tags antrea_geneve step-2_firewall.yml
-```
-
-Kubernetes Master Node / Worker Node にファイルを配置。
-
-```
-$ ansible-playbook --tags antrea_geneve step-3_copy-configs.yml
-```
-
-k8s クラスタの作成。
-
-```
-$ ansible-playbook --tags antrea_geneve step-4_kubeadm.yml
+$ ansible-playbook --tags $POD_NW_ADDON step-4_kubeadm.yml
 ```
 
 # 5. 確認。
