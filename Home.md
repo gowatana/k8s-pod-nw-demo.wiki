@@ -138,7 +138,7 @@ $ ansible-playbook --tags $POD_NW_ADDON step-4_kubeadm.yml
 踏み台に kubeconfig を配置。
 
 ```
-$ ansible-playbook step-5_admin-kubeconfig.yml
+$ ansible-playbook step-5_fumidai.yml
 ```
 
 
