@@ -43,13 +43,37 @@ Ansible を実行するサーバに、Playbook などをダウンロード。
 $ git clone https://github.com/gowatana/k8s-pod-nw-demo.git
 ```
 
-設定対象の指定と確認。
+設定対象の指定。
 
 ```
 $ cd ./k8s-pod-nw-demo/
 $ cp inventory/hosts.template inventory/hosts
 $ vi inventory/hosts
+$ cat inventory/hosts
+[fumidai]
+k8s-c02-f-01 ansible_host=10.0.3.147
+
+[kubernetes-master]
+k8s-c02-m-01 ansible_host=10.0.3.148
+
+[kubernetes-worker]
+k8s-c02-w-01 ansible_host=10.0.3.149
+k8s-c02-w-02 ansible_host=10.0.3.150
+k8s-c02-w-03 ansible_host=10.0.3.151
+```
+
+接続確認。
+
+```
 $ ansible all -m ping
+```
+
+Kubernetes バージョンを指定。
+
+```
+$ echo 'k8s_ver: "1.19.1"' > ./group_vars/all.yml
+$ cat ./group_vars/all.yml
+k8s_ver: "1.19.1"
 ```
 
 OS 設定と、docker / kubeadm　などのインストール。
@@ -111,25 +135,33 @@ k8s クラスタの作成。
 $ ansible-playbook --tags $POD_NW_ADDON step-4_kubeadm.yml
 ```
 
-# 5. 確認。
-
-Master Node に root ユーザで SSH ログインする。
+踏み台に kubeconfig を配置。
 
 ```
-$ ssh root@10.0.3.181
-[root@k8s-m-05-01 ~]#
+$ ansible-playbook step-5_admin-kubeconfig.yml
+```
+
+
+# 5. 確認。
+
+踏み台ノードに root ユーザで SSH ログインする。
+
+```
+$ ssh root@10.0.3.147
+[root@k8s-c02-f-01 ~]#
 ```
 
 クラスタのノード構成確認。
 
 ```
-[root@k8s-m-05-01 ~]# kubectl get nodes
-NAME          STATUS   ROLES    AGE   VERSION
-k8s-m-05-01   Ready    master   27m   v1.14.2
-k8s-w-05-01   Ready    <none>   26m   v1.14.2
-k8s-w-05-02   Ready    <none>   26m   v1.14.2
-k8s-w-05-03   Ready    <none>   26m   v1.14.2
-[root@k8s-m-05-01 ~]# kubectl describe nodes | grep Taint
+[gowatana@infra-jbox-01 k8s-c02]$ ssh root@10.0.3.147
+[root@k8s-c02-f-01 ~]# kubectl get nodes
+NAME           STATUS   ROLES    AGE   VERSION
+k8s-c02-m-01   Ready    master   20m   v1.19.1
+k8s-c02-w-01   Ready    <none>   20m   v1.19.1
+k8s-c02-w-02   Ready    <none>   20m   v1.19.1
+k8s-c02-w-03   Ready    <none>   20m   v1.19.1
+[root@k8s-c02-f-01 ~]# kubectl describe nodes | grep Taint
 Taints:             node-role.kubernetes.io/master:NoSchedule
 Taints:             <none>
 Taints:             <none>
