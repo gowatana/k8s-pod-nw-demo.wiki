@@ -26,13 +26,13 @@ https://github.com/gowatana/deploy-k8s-demo-vms
 Oracle Linux 7
 
 ```
-# yum install -y --enablerepo=ol7_addons ansible git
+yum install -y --enablerepo=ol7_addons ansible git
 ```
 
 CentOS 7
 
 ```
-# yum install -y ansible git
+yum install -y ansible git
 ```
 
 # 4. k8s のセットアップ。
@@ -40,16 +40,33 @@ CentOS 7
 Ansible を実行するサーバに、Playbook などをダウンロード。
 
 ```
-$ git clone https://github.com/gowatana/k8s-pod-nw-demo.git
+git clone https://github.com/gowatana/k8s-pod-nw-demo.git
 ```
 
-設定対象の指定。
+設定対象を指定する。
+
+インベントリ ファイルのテンプレートをコピー。
 
 ```
-$ cd ./k8s-pod-nw-demo/
-$ cp inventory/hosts.template inventory/hosts
-$ vi inventory/hosts
-$ cat inventory/hosts
+cd ./k8s-pod-nw-demo/
+cp inventory/hosts.template inventory/hosts
+```
+
+編集。
+
+```
+vi inventory/hosts
+```
+
+編集後の内容確認。
+
+```
+cat inventory/hosts
+```
+
+inventory/hosts の作成例
+
+```
 [fumidai]
 k8s-c02-f-01 ansible_host=10.0.3.147
 
@@ -65,13 +82,20 @@ k8s-c02-w-03 ansible_host=10.0.3.151
 接続確認。
 
 ```
-$ ansible all -m ping
+ansible all -m ping
 ```
 
 Kubernetes バージョンを指定。
 
 ```
-$ echo 'k8s_ver: "1.19.1"' > ./group_vars/all.yml
+echo 'k8s_ver: "1.19.1"' > ./group_vars/all.yml
+cat ./group_vars/all.yml
+```
+
+
+./group_vars/all.yml の例
+
+```
 $ cat ./group_vars/all.yml
 k8s_ver: "1.19.1"
 ```
@@ -80,39 +104,40 @@ OS 設定と、docker / kubeadm　などのインストール。
 設定内容によっては、最後に OS が自動リブートされることあり。
 
 ```
-$ ansible-playbook -C step-1_os-base.yml
-$ ansible-playbook step-1_os-base.yml
+ansible-playbook -C step-1_os-base.yml
+ansible-playbook step-1_os-base.yml
 ```
+
 ## 4-a. Pod Network Add-on の指定。
 
 Flannel パターン
 
 ```
-$ POD_NW_ADDON=flannel 
+POD_NW_ADDON=flannel 
 ```
 
 Calicoパターン
 
 ```
-$ POD_NW_ADDON=calico
+POD_NW_ADDON=calico
 ```
 
 Canal パターン
 
 ```
-$ POD_NW_ADDON=canal
+POD_NW_ADDON=canal
 ```
 
 Antrea (VXLAN) パターン
 
 ```
-$ POD_NW_ADDON=antrea_vxlan
+POD_NW_ADDON=antrea_vxlan
 ```
 
 Antrea (Geneve) パターン
 
 ```
-$ POD_NW_ADDON=antrea_geneve
+POD_NW_ADDON=antrea_geneve
 ```
 
 ## 4-b. k8s クラスタの作成
@@ -120,25 +145,25 @@ $ POD_NW_ADDON=antrea_geneve
 OS Firewall の設定。
 
 ```
-$ ansible-playbook --tags $POD_NW_ADDON step-2_firewall.yml
+ansible-playbook --tags $POD_NW_ADDON step-2_firewall.yml
 ```
 
 Kubernetes Master Node / Worker Node にファイルを配置。
 
 ```
-$ ansible-playbook --tags $POD_NW_ADDON step-3_copy-configs.yml
+ansible-playbook --tags $POD_NW_ADDON step-3_copy-configs.yml
 ```
 
 k8s クラスタの作成。
 
 ```
-$ ansible-playbook --tags $POD_NW_ADDON step-4_kubeadm.yml
+ansible-playbook --tags $POD_NW_ADDON step-4_kubeadm.yml
 ```
 
 踏み台に kubeconfig を配置。
 
 ```
-$ ansible-playbook step-5_fumidai.yml
+ansible-playbook step-5_fumidai.yml
 ```
 
 
